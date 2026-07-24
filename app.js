@@ -109,6 +109,66 @@ const appState = {
     { id: "ALU-1046", name: "Matheus Henrique", status: "present" }
   ],
 
+  // Base Completa de Alunos para Busca da Coordenação
+  allStudents: [
+    {
+      id: "ALU-1042",
+      name: "Lucas Mendes",
+      grade: "2º Ano A",
+      guardian: "Roberto Mendes (11 98888-1234)",
+      avg: 8.4,
+      absences: 6,
+      status: "Regular",
+      statusClass: "badge-success",
+      occurrencesCount: 2
+    },
+    {
+      id: "ALU-1043",
+      name: "Ana Clara Souza",
+      grade: "2º Ano A",
+      guardian: "Mariana Souza (11 97777-5678)",
+      avg: 9.1,
+      absences: 2,
+      status: "Destaque",
+      statusClass: "badge-success",
+      occurrencesCount: 0
+    },
+    {
+      id: "ALU-1044",
+      name: "Beatriz Oliveira",
+      grade: "2º Ano A",
+      guardian: "Fernanda Oliveira (11 96666-4321)",
+      avg: 5.2,
+      absences: 14,
+      status: "Risco Pedagógico",
+      statusClass: "badge-danger",
+      occurrencesCount: 4
+    },
+    {
+      id: "ALU-1045",
+      name: "Gabriel Santos",
+      grade: "2º Ano A",
+      guardian: "Paulo Santos (11 95555-8765)",
+      avg: 7.8,
+      absences: 4,
+      status: "Regular",
+      statusClass: "badge-success",
+      occurrencesCount: 1
+    },
+    {
+      id: "ALU-1046",
+      name: "Matheus Henrique",
+      grade: "2º Ano A",
+      guardian: "Carla Henrique (11 94444-9988)",
+      avg: 6.8,
+      absences: 9,
+      status: "Atenção (Faltas)",
+      statusClass: "badge-warning",
+      occurrencesCount: 2
+    }
+  ],
+  searchQuery: '',
+
   // Lista de Notificações Push
   notifications: [
     {
@@ -687,12 +747,93 @@ function renderContent() {
         </div>
       `;
     }
+    else if (tab === 'boletim' || tab === 'busca_aluno') {
+      const q = (appState.searchQuery || '').toLowerCase();
+      const filtered = appState.allStudents.filter(st =>
+        st.name.toLowerCase().includes(q) ||
+        st.id.toLowerCase().includes(q) ||
+        st.grade.toLowerCase().includes(q)
+      );
+
+      html = `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><i data-lucide="users"></i> Prontuário & Busca de Alunos</div>
+            <span class="badge badge-info">${filtered.length} aluno(s)</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 15px;">
+            <div style="position: relative;">
+              <input type="text" class="form-input" id="student-search-input" 
+                     placeholder="Buscar por nome, matrícula ou turma..." 
+                     value="${appState.searchQuery || ''}"
+                     oninput="handleStudentSearch(this.value)" style="padding-left: 36px;">
+              <i data-lucide="search" style="position: absolute; left: 10px; top: 12px; width: 18px; height: 18px; color: var(--text-muted);"></i>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            ${filtered.length === 0 ? `<p style="text-align: center; color: var(--text-muted); padding: 20px;">Nenhum aluno encontrado para "${appState.searchQuery}".</p>` : ''}
+            ${filtered.map(st => `
+              <div class="item-card" style="border-left: 4px solid ${st.statusClass === 'badge-danger' ? 'var(--danger)' : st.statusClass === 'badge-warning' ? 'var(--warning)' : 'var(--success)'};">
+                <div class="item-header">
+                  <div>
+                    <span class="item-title">${st.name}</span>
+                    <small style="color: var(--text-muted); display: block;">${st.id} • ${st.grade}</small>
+                  </div>
+                  <span class="badge ${st.statusClass}">${st.status}</span>
+                </div>
+                <div class="item-sub" style="margin-top: 6px;">
+                  Média Geral: <strong>${st.avg}</strong> • Faltas: <strong>${st.absences}</strong> • Ocorrências: <strong>${st.occurrencesCount}</strong>
+                </div>
+                <div class="item-sub" style="color: var(--text-muted); margin-top: 4px;">
+                  <i data-lucide="phone" style="width: 12px; height: 12px; display: inline;"></i> Responsável: ${st.guardian}
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-secondary" style="font-size: 0.75rem; padding: 6px 10px;" onclick="viewStudentDetails('${st.id}')">
+                    <i data-lucide="file-text"></i> Ver Ficha Completa
+                  </button>
+                  <button class="btn-primary" style="font-size: 0.75rem; padding: 6px 10px;" onclick="quickOccurForStudent('${st.name}')">
+                    <i data-lucide="alert-triangle"></i> Registrar Ocorrência
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
   }
 
   content.innerHTML = html;
 }
 
 // 5. Funções de Ação Interativa
+
+// Busca e Ficha de Aluno (Coordenação)
+function handleStudentSearch(val) {
+  appState.searchQuery = val;
+  renderApp();
+  const input = document.getElementById("student-search-input");
+  if (input) {
+    input.focus();
+    input.setSelectionRange(val.length, val.length);
+  }
+}
+
+function viewStudentDetails(studentId) {
+  const st = appState.allStudents.find(s => s.id === studentId);
+  if (st) {
+    triggerToast(`Ficha de ${st.name}: Média ${st.avg} | Faltas: ${st.absences} | Contato: ${st.guardian}`, 'info');
+  }
+}
+
+function quickOccurForStudent(studentName) {
+  appState.activeTab = 'gestao_ocorrencias';
+  renderApp();
+  triggerToast(`Iniciando ocorrência para o aluno: ${studentName}`, 'warning');
+}
+
 
 // Alternar Presença na Chamada (Professor)
 function toggleAttendance(studentId, status) {
