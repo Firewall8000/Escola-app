@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduConecta - Sistema de Gestão e Ocorrências Escolares</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Barra de Controle do Protótipo (Simulador de Perfis e Telas) -->
+  <header class="proto-bar">
+    <div class="proto-brand">
+      <div class="logo-icon"><i data-lucide="graduation-cap"></i></div>
+      <div class="logo-text">
+        <span class="brand-title">EduConecta</span>
+        <span class="brand-tag">Protótipo Interativo 4-em-1</span>
+      </div>
+    </div>
+
+    <!-- Seletor de Perfis -->
+    <div class="role-selector-container">
+      <span class="selector-label">Alternar Perfil:</span>
+      <div class="role-buttons">
+        <button class="role-btn active" data-role="aluno" title="Visão do Aluno">
+          <i data-lucide="user"></i>
+          <span>1. Aluno</span>
+        </button>
+        <button class="role-btn" data-role="professor" title="Visão do Professor">
+          <i data-lucide="book-open-check"></i>
+          <span>2. Professor</span>
+        </button>
+        <button class="role-btn" data-role="coordenacao" title="Visão da Coordenação">
+          <i data-lucide="shield-alert"></i>
+          <span>3. Coordenação</span>
+        </button>
+        <button class="role-btn" data-role="pais" title="Visão dos Pais">
+          <i data-lucide="heart-handshake"></i>
+          <span>4. Pais / Resp.</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Controles de Modo de Exibição (Mobile vs Desktop) -->
+    <div class="view-controls">
+      <button class="view-btn active" id="btn-device-mobile" title="Simular App Mobile">
+        <i data-lucide="smartphone"></i> App Mobile
+      </button>
+      <button class="view-btn" id="btn-device-desktop" title="Modo Tela Cheia">
+        <i data-lucide="monitor"></i> Modo Web Full
+      </button>
+      <button class="notif-bell-btn" id="btn-toggle-notifs" title="Notificações">
+        <i data-lucide="bell"></i>
+        <span class="bell-badge" id="bell-count">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Container Principal do Aplicativo -->
+  <main class="app-viewport device-mobile" id="app-viewport">
+
+    <!-- Moldura de Smartphone (Visível quando em modo Mobile) -->
+    <div class="phone-frame">
+
+      <!-- Status Bar do Celular -->
+      <div class="phone-header-bar">
+        <span class="phone-time" id="phone-time">09:41</span>
+        <div class="phone-notch"></div>
+        <div class="phone-icons">
+          <i data-lucide="wifi"></i>
+          <i data-lucide="battery-charging"></i>
+        </div>
+      </div>
+
+      <!-- Barra de Identificação da Função Atual -->
+      <div class="role-indicator-banner" id="role-indicator">
+        <i data-lucide="user"></i>
+        <span id="role-banner-title">Ambiente do Aluno • Lucas Mendes (2º Ano A)</span>
+      </div>
+
+      <!-- Conteúdo Dinâmico por Perfil -->
+      <div class="app-content-scroll" id="app-content">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+
+      <!-- Bottom Navigation Bar (Muda conforme o Perfil) -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <!-- Renderizado dinamicamente via JS -->
+      </nav>
+
+    </div>
+
+  </main>
+
+  <!-- Painel Lateral de Notificações / Push Simulator -->
+  <aside class="notif-drawer" id="notif-drawer">
+    <div class="drawer-header">
+      <h3><i data-lucide="bell-ring"></i> Notificações Push Simulas</h3>
+      <button class="close-btn" id="close-notif-btn"><i data-lucide="x"></i></button>
+    </div>
+    <div class="notif-list" id="notif-list">
+      <!-- Notificações geradas em tempo real -->
+    </div>
+  </aside>
+
+  <!-- Toast de Notificação Instantânea -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- JavaScript Principal -->
+  <script src="app.js"></script>
+</body>
+</html>
